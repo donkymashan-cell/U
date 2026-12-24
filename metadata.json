@@ -1,0 +1,8 @@
+{
+  "name": "متتبع خطة البلوكات الدراسية",
+  "description": "تطبيق تفاعلي متكامل لإدارة الخطة الدراسية بنظام البلوكات المتصلة مع تتبع المحاضرات والملاحظات ومؤقت التركيز وحزام الأمان الاحتياطي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

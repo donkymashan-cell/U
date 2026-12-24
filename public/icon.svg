@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131B2E" />
+      <stop offset="100%" stop-color="#0B0F17" />
+    </linearGradient>
+    <linearGradient id="bar1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="bar3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <rect x="18" y="18" width="476" height="476" rx="92" fill="none" stroke="#1E293B" stroke-width="4" />
+
+  <!-- Stylized Graduation Cap -->
+  <path d="M256 96 L388 156 L256 216 L124 156 Z" fill="#F8FAFC" />
+  <path d="M180 190 L180 232 C180 250 214 264 256 264 C298 264 332 250 332 232 L332 190 L256 226 Z" fill="#CBD5E1" />
+  <path d="M366 168 L366 232" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" />
+  <circle cx="366" cy="238" r="10" fill="#F59E0B" />
+
+  <!-- Connected Study Blocks -->
+  <rect x="116" y="294" width="280" height="34" rx="17" fill="url(#bar1)" />
+  <rect x="116" y="344" width="224" height="34" rx="17" fill="url(#bar2)" />
+  <rect x="116" y="394" width="172" height="34" rx="17" fill="url(#bar3)" />
+  <!-- Check accent circle -->
+  <circle cx="368" cy="391" r="34" fill="#10B981" stroke="#0B0F17" stroke-width="8" />
+  <path d="M352 391 L363 402 L385 379" fill="none" stroke="#0B0F17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

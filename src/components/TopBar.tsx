@@ -14,6 +14,7 @@ const PHASE_ITEMS: { id: AppPhase; label: string }[] = [
   { id: 'midyear', label: 'نصف السنة' },
   { id: 'post_midyear', label: 'ما بعد نصف السنة' },
   { id: 'intensive', label: 'المراجعة المركزة' },
+  { id: 'vault', label: 'السبورات' },
 ];
 
 export function TopBar({
@@ -66,7 +67,9 @@ export function TopBar({
                         ? 'bg-violet-600 text-white'
                         : item.id === 'intensive'
                           ? 'bg-amber-500 text-slate-950'
-                          : 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                          : item.id === 'vault'
+                            ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
+                            : 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`}
                 >
@@ -76,18 +79,22 @@ export function TopBar({
             })}
           </div>
 
-          <a
-            href="#study-tools"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-8 dark:hover:text-white"
-          >
-            المؤقت والأمان
-          </a>
-          <a
-            href="#sixth-hub"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-8 dark:hover:text-white"
-          >
-            أدوات السادس
-          </a>
+          {activePhase !== 'vault' && (
+            <>
+              <a
+                href="#study-tools"
+                className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-8 dark:hover:text-white"
+              >
+                المؤقت والأمان
+              </a>
+              <a
+                href="#sixth-hub"
+                className="whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-8 dark:hover:text-white"
+              >
+                أدوات السادس
+              </a>
+            </>
+          )}
         </nav>
 
         {/* Actions: Install PWA + Quick Study Lock + Theme Switch */}

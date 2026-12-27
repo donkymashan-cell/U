@@ -4,6 +4,7 @@ import { CelebrationOverlay } from './components/CelebrationOverlay';
 import { ConfirmModal } from './components/ConfirmModal';
 import { DashboardHeader } from './components/DashboardHeader';
 import { IntensiveReviewView } from './components/IntensiveReviewView';
+import { LectureVaultView } from './components/LectureVaultView';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PostMidYearBlock } from './components/PostMidYearBlock';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -1114,13 +1115,14 @@ export default function App() {
         <div
           role="tablist"
           aria-label="مراحل الخطة الدراسية"
-          className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1 md:hidden dark:border-slate-800 dark:bg-[#121824]"
+          className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-white p-1 md:hidden dark:border-slate-800 dark:bg-[#121824]"
         >
           {(
             [
               { id: 'midyear', label: 'نصف السنة' },
-              { id: 'post_midyear', label: 'ما بعد نصف السنة' },
-              { id: 'intensive', label: 'المراجعة المركزة' },
+              { id: 'post_midyear', label: 'بعد نصفها' },
+              { id: 'intensive', label: 'المركزة' },
+              { id: 'vault', label: 'السبورات' },
             ] as const
           ).map((item) => {
             const isActive = activePhase === item.id;
@@ -1131,13 +1133,15 @@ export default function App() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleChangePhase(item.id)}
-                className={`min-h-[38px] rounded-lg px-2 py-1.5 text-[11px] font-bold transition-colors ${
+                className={`min-h-[38px] rounded-lg px-1.5 py-1.5 text-[11px] font-bold transition-colors whitespace-nowrap ${
                   isActive
                     ? item.id === 'post_midyear'
                       ? 'bg-violet-600 text-white'
                       : item.id === 'intensive'
                         ? 'bg-amber-500 text-slate-950'
-                        : 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                        : item.id === 'vault'
+                          ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
+                          : 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -1324,45 +1328,53 @@ export default function App() {
           />
         )}
 
-        {/* 5. Study Tools (Pomodoro + Safety Buffer + JSON Backup) */}
-        <StudyToolsPanel
-          timer={state.timer}
-          blocks={schedule.blocks}
-          remainingReserveDays={schedule.remainingReserveDays}
-          bufferDaysUsed={schedule.bufferDaysUsed}
-          onToggleTimerRun={handleToggleTimerRun}
-          onResetTimer={handleResetTimer}
-          onSkipTimerPhase={handleSkipTimerPhase}
-          onSelectPreset={handleSelectPreset}
-          onToggleSound={handleToggleSound}
-          onChangeLinkedBlock={(blockId) =>
-            setState((prev) => ({
-              ...prev,
-              timer: { ...prev.timer, linkedBlockId: blockId },
-            }))
-          }
-          onUseReserveDay={handleUseReserveDay}
-          onClearBacklog={handleClearBacklog}
-          onResetScheduleOffsets={handleResetScheduleOffsets}
-          onRequestFullReset={() => setConfirmResetOpen(true)}
-          onExportJson={handleExportJson}
-          onImportJson={handleImportJson}
-        />
+        {activePhase === 'vault' && (
+          <LectureVaultView onNotify={showToast} />
+        )}
 
-        {/* 5. Sixth Scientific Hub */}
-        <SixthScientificHub
-          todayIso={todayIso}
-          activeTab={state.lastHubTab ?? 'curriculum'}
-          onChangeTab={handleChangeHubTab}
-          chapterMastery={state.chapterMastery ?? {}}
-          onCycleChapterMastery={handleCycleChapterMastery}
-          mistakes={state.mistakes ?? []}
-          onAddMistake={handleAddMistake}
-          onReviewMistake={handleReviewMistake}
-          onDeleteMistake={handleDeleteMistake}
-          gradeSimulator={state.gradeSimulator ?? createDefaultGradeSimulator()}
-          onUpdateGradeSimulator={handleUpdateGradeSimulator}
-        />
+        {activePhase !== 'vault' && (
+          <>
+            {/* 5. Study Tools (Pomodoro + Safety Buffer + JSON Backup) */}
+            <StudyToolsPanel
+              timer={state.timer}
+              blocks={schedule.blocks}
+              remainingReserveDays={schedule.remainingReserveDays}
+              bufferDaysUsed={schedule.bufferDaysUsed}
+              onToggleTimerRun={handleToggleTimerRun}
+              onResetTimer={handleResetTimer}
+              onSkipTimerPhase={handleSkipTimerPhase}
+              onSelectPreset={handleSelectPreset}
+              onToggleSound={handleToggleSound}
+              onChangeLinkedBlock={(blockId) =>
+                setState((prev) => ({
+                  ...prev,
+                  timer: { ...prev.timer, linkedBlockId: blockId },
+                }))
+              }
+              onUseReserveDay={handleUseReserveDay}
+              onClearBacklog={handleClearBacklog}
+              onResetScheduleOffsets={handleResetScheduleOffsets}
+              onRequestFullReset={() => setConfirmResetOpen(true)}
+              onExportJson={handleExportJson}
+              onImportJson={handleImportJson}
+            />
+
+            {/* 5. Sixth Scientific Hub */}
+            <SixthScientificHub
+              todayIso={todayIso}
+              activeTab={state.lastHubTab ?? 'curriculum'}
+              onChangeTab={handleChangeHubTab}
+              chapterMastery={state.chapterMastery ?? {}}
+              onCycleChapterMastery={handleCycleChapterMastery}
+              mistakes={state.mistakes ?? []}
+              onAddMistake={handleAddMistake}
+              onReviewMistake={handleReviewMistake}
+              onDeleteMistake={handleDeleteMistake}
+              gradeSimulator={state.gradeSimulator ?? createDefaultGradeSimulator()}
+              onUpdateGradeSimulator={handleUpdateGradeSimulator}
+            />
+          </>
+        )}
       </main>
 
       <footer className="mt-12 flex flex-col items-center gap-2 border-t border-slate-200 px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">

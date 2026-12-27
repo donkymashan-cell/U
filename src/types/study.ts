@@ -148,7 +148,7 @@ export interface GradeSimulatorState {
   scores: Record<SixthSubjectId, number>;
 }
 
-export type AppPhase = 'midyear' | 'post_midyear' | 'intensive';
+export type AppPhase = 'midyear' | 'post_midyear' | 'intensive' | 'vault';
 
 export type PostMidYearDayId = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 

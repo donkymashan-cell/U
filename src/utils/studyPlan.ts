@@ -1073,7 +1073,7 @@ export function validateAndParseBackup(
       };
     }
 
-    const validPhases: AppPhase[] = ['midyear', 'post_midyear', 'intensive'];
+    const validPhases: AppPhase[] = ['midyear', 'post_midyear', 'intensive', 'vault'];
     const activePhase: AppPhase =
       parsed.activePhase && validPhases.includes(parsed.activePhase)
         ? parsed.activePhase

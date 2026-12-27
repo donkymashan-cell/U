@@ -261,7 +261,7 @@ export function DashboardHeader({
           </div>
           <div className="mt-3 text-xs text-slate-500 dark:text-slate-400">
             {bufferDaysUsed === 0
-              ? 'بعد زيادة يومين: كيمياء، فيزياء، أحياء'
+              ? 'بعد تخصيص 3 أيام إنقاذ للكيمياء (28/12 و10/1–11/1)'
               : `تم استخدام ${bufferDaysUsed} ${bufferDaysUsed === 1 ? 'يوم' : 'أيام'} من الاحتياط`}
           </div>
         </div>

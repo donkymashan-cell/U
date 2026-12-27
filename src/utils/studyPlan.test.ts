@@ -40,35 +40,35 @@ test('default schedule covers 43 continuous days (16/12 to 27/1) with +2 Chem/Ph
     );
   }
 
-  // Chemistry block: 7 days total (5 original + 2 extra)
-  assert.equal(blocks[1].totalDaysCount, 7);
-  assert.equal(blocks[1].dateRangeLabel, '19/12 – 25/12');
+  // Chemistry block: 10 days total (7 original + 3 rescue days: 28/12 and 10/1–11/1)
+  assert.equal(blocks[1].totalDaysCount, 10);
+  assert.equal(blocks[1].dateRangeLabel, '19/12 – 25/12 · 28/12 · 10/1 – 11/1');
 
   // Math block: day 1 pre-exam (26/12) + 4 remaining days after Physics (6/1 – 9/1)
   assert.equal(blocks[2].totalDaysCount, 5);
   assert.equal(blocks[2].dateRangeLabel, '26/12 · 6/1 – 9/1');
   assert.equal(blocks[2].days[2].counterMax, undefined);
 
-  // Physics block: 9 days contiguous starting right after Math exam (28/12 – 5/1)
-  assert.equal(blocks[4].totalDaysCount, 9);
-  assert.equal(blocks[4].dateRangeLabel, '28/12 – 5/1');
+  // Physics block: 8 days contiguous starting on Chem exam day (29/12 – 5/1)
+  assert.equal(blocks[4].totalDaysCount, 8);
+  assert.equal(blocks[4].dateRangeLabel, '29/12 – 5/1');
 
   // Verify allDays is strictly chronological
   for (let i = 1; i < allDays.length; i++) {
     assert.equal(diffDaysIso(allDays[i].effectiveDate, allDays[i - 1].effectiveDate), 1);
   }
 
-  // Islamic block: 2 days
+  // Islamic block: 2 days shifted after consecutive Chemistry rescue days
   assert.equal(blocks[5].totalDaysCount, 2);
-  assert.equal(blocks[5].dateRangeLabel, '10/1 – 11/1');
+  assert.equal(blocks[5].dateRangeLabel, '12/1 – 13/1');
 
-  // Biology block: 9 days total (7 original + 2 extra)
-  assert.equal(blocks[6].totalDaysCount, 9);
-  assert.equal(blocks[6].dateRangeLabel, '12/1 – 20/1');
+  // Biology block: 8 days total (7 original + 1 extra)
+  assert.equal(blocks[6].totalDaysCount, 8);
+  assert.equal(blocks[6].dateRangeLabel, '14/1 – 21/1');
 
-  // Arabic block: 6 days total (3 original + 3 extra), literature counters intact
-  assert.equal(blocks[7].totalDaysCount, 6);
-  assert.equal(blocks[7].dateRangeLabel, '21/1 – 26/1');
+  // Arabic block: 5 days total (3 original + 2 extra), literature counters intact
+  assert.equal(blocks[7].totalDaysCount, 5);
+  assert.equal(blocks[7].dateRangeLabel, '22/1 – 26/1');
   assert.equal(blocks[7].days[0].counterMax, undefined);
   assert.equal(blocks[7].days[1].counterMax, 10);
   assert.equal(blocks[7].days[2].counterMax, 10);

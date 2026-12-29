@@ -281,6 +281,7 @@ export interface MinisterialExamRef {
 
 export interface PersistedStudyState {
   version: number;
+  scheduleRevision?: number;
   theme: 'dark' | 'light';
   activePhase?: AppPhase;
   completedDays: Record<string, boolean>;

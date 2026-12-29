@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CURRENT_SCHEDULE_REVISION,
   buildEffectiveSchedule,
   clearBacklogToDate,
   createDefaultState,
@@ -205,3 +206,59 @@ test('validateAndParseBackup rejects malformed JSON and restores full session st
   assert.equal(restored.timer.isRunning, true);
   assert.equal(restored.timer.secondsLeft, 75);
 });
+
+test('pre-revision-2 stale dayOffsets reset cleanly without losing progress or colliding dates', () => {
+  const legacyState = {
+    version: 1,
+    theme: 'dark',
+    completedDays: { 'd-1': true, 'd-4': true },
+    counters: { 'd-5': 8 },
+    notes: { 'd-9': 'مراجعة الفصل الأول والثاني' },
+    dayOffsets: {
+      'd-9': 1,
+      'd-10': 1,
+      'd-11': 1,
+      'd-math-extra-1': 1,
+      'd-math-extra-2': 1,
+      'd-12': 1,
+    },
+    timer: createDefaultState().timer,
+  };
+
+  const migrated = validateAndParseBackup(JSON.stringify(legacyState));
+  assert.ok(migrated);
+  assert.equal(migrated.scheduleRevision, CURRENT_SCHEDULE_REVISION);
+  assert.deepEqual(migrated.dayOffsets, {});
+  assert.equal(migrated.completedDays['d-1'], true);
+  assert.equal(migrated.completedDays['d-4'], true);
+  assert.equal(migrated.counters['d-5'], 8);
+  assert.equal(migrated.notes['d-9'], 'مراجعة الفصل الأول والثاني');
+
+  const schedule = buildEffectiveSchedule(migrated);
+  const mathExamDay = schedule.allDays.find((d) => d.id === 'd-12');
+  const mathBlock = schedule.blocks.find((b) => b.id === 'block-3');
+  const chemRescue2 = schedule.allDays.find((d) => d.id === 'd-chem-rescue-2');
+
+  assert.equal(mathExamDay?.effectiveDate, '2026-12-27');
+  assert.equal(mathExamDay?.shiftedByDays, 0);
+  assert.match(mathExamDay?.schoolExam?.title ?? '', /رياضيات/);
+  assert.equal(mathBlock?.dateRangeLabel, '26/12 · 6/1 – 9/1');
+  assert.equal(chemRescue2?.effectiveDate, '2027-01-10');
+
+  // Verify zero duplicate dates across the entire schedule
+  const uniqueDates = new Set(schedule.allDays.map((d) => d.effectiveDate));
+  assert.equal(uniqueDates.size, schedule.allDays.length);
+  assert.equal(schedule.remainingReserveDays, 1);
+
+  // An intentional revision-2 shift must persist across reloads and keep zero duplicate dates
+  const shifted = shiftScheduleByOneReserveDay(migrated);
+  assert.equal(shifted.shifted, true);
+  const reloaded = validateAndParseBackup(JSON.stringify(shifted.nextState));
+  assert.ok(reloaded);
+  assert.equal(reloaded.scheduleRevision, CURRENT_SCHEDULE_REVISION);
+  assert.ok(Object.values(reloaded.dayOffsets).some((v) => v === 1));
+  const shiftedSchedule = buildEffectiveSchedule(reloaded);
+  const shiftedUniqueDates = new Set(shiftedSchedule.allDays.map((d) => d.effectiveDate));
+  assert.equal(shiftedUniqueDates.size, shiftedSchedule.allDays.length);
+});
+

@@ -245,7 +245,7 @@ export function StudyToolsPanel({
                 مرونة الطوارئ والنسخ الاحتياطي
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                متاح يوم احتياط واحد (27/1) بعد تمديد الامتحانات وإضافة يومين للكيمياء والفيزياء والأحياء
+                متاح يوم احتياط واحد (27/1) بعد تخصيص 3 أيام إنقاذ للكيمياء (28/12 و10/1–11/1)
               </p>
             </div>
             <ShieldAlert className="h-5 w-5 text-cyan-500 shrink-0" aria-hidden="true" />

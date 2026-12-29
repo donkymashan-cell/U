@@ -25,6 +25,7 @@ export const ORIGINAL_RESERVE_DAYS = 1;
 export const MAX_RESERVE_DAYS = 1;
 export const RESERVE_START_BASE_DATE = '2027-01-27';
 export const STORAGE_KEY = 'study_blocks_tracker_v1';
+export const CURRENT_SCHEDULE_REVISION = 2;
 
 export const TIMER_PRESETS: TimerPreset[] = [
   { id: '50-10', label: '50 / 10 (تركيز عميق)', focusMinutes: 50, breakMinutes: 10 },
@@ -546,6 +547,7 @@ export function formatShortDateAr(dateStr: string): string {
 export function createDefaultState(): PersistedStudyState {
   return {
     version: 1,
+    scheduleRevision: CURRENT_SCHEDULE_REVISION,
     theme: 'dark',
     completedDays: {},
     counters: {},
@@ -1253,18 +1255,28 @@ export function validateAndParseBackup(
       };
     }
 
+    const savedRevision =
+      typeof parsed.scheduleRevision === 'number' && Number.isFinite(parsed.scheduleRevision)
+        ? parsed.scheduleRevision
+        : 1;
+    const rawDayOffsets =
+      parsed.dayOffsets && typeof parsed.dayOffsets === 'object'
+        ? { ...parsed.dayOffsets }
+        : {};
+    // Clear stale pre-rescue (+1) offsets once so restructured dates (27/12 exam, 28/12 & 10/1–11/1 Chemistry rescue) never collide
+    const migratedDayOffsets =
+      savedRevision < CURRENT_SCHEDULE_REVISION ? {} : rawDayOffsets;
+
     return {
       version: 1,
+      scheduleRevision: CURRENT_SCHEDULE_REVISION,
       theme: parsed.theme === 'light' ? 'light' : 'dark',
       activePhase,
       completedDays: { ...parsed.completedDays },
       counters:
         parsed.counters && typeof parsed.counters === 'object' ? { ...parsed.counters } : {},
       notes: parsed.notes && typeof parsed.notes === 'object' ? { ...parsed.notes } : {},
-      dayOffsets:
-        parsed.dayOffsets && typeof parsed.dayOffsets === 'object'
-          ? { ...parsed.dayOffsets }
-          : {},
+      dayOffsets: migratedDayOffsets,
       timer,
       lastSelectedDayId:
         typeof parsed.lastSelectedDayId === 'string' ? parsed.lastSelectedDayId : undefined,

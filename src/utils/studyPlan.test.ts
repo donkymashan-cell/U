@@ -41,18 +41,18 @@ test('default schedule covers 43 continuous days (16/12 to 27/1) with +2 Chem/Ph
     );
   }
 
-  // Chemistry block: 10 days total (7 original + 3 rescue days: 28/12 and 10/1–11/1)
+  // Chemistry block: 10 days total (7 original + 3 consecutive rescue days: 28/12 – 30/12)
   assert.equal(blocks[1].totalDaysCount, 10);
-  assert.equal(blocks[1].dateRangeLabel, '19/12 – 25/12 · 28/12 · 10/1 – 11/1');
+  assert.equal(blocks[1].dateRangeLabel, '19/12 – 25/12 · 28/12 – 30/12');
 
-  // Math block: day 1 pre-exam (26/12) + 4 remaining days after Physics (6/1 – 9/1)
+  // Math block: day 1 pre-exam (26/12) + 4 remaining days after Physics (8/1 – 11/1)
   assert.equal(blocks[2].totalDaysCount, 5);
-  assert.equal(blocks[2].dateRangeLabel, '26/12 · 6/1 – 9/1');
+  assert.equal(blocks[2].dateRangeLabel, '26/12 · 8/1 – 11/1');
   assert.equal(blocks[2].days[2].counterMax, undefined);
 
-  // Physics block: 8 days contiguous starting on Chem exam day (29/12 – 5/1)
+  // Physics block: 8 days contiguous starting on Physics exam day (31/12 – 7/1)
   assert.equal(blocks[4].totalDaysCount, 8);
-  assert.equal(blocks[4].dateRangeLabel, '29/12 – 5/1');
+  assert.equal(blocks[4].dateRangeLabel, '31/12 – 7/1');
 
   // Verify allDays is strictly chronological
   for (let i = 1; i < allDays.length; i++) {
@@ -132,9 +132,9 @@ test('filterBlocks filters completed, in_progress, and exam blocks properly', ()
   assert.equal(filterBlocks(blocks, 'completed').length, 1);
   assert.equal(filterBlocks(blocks, 'in_progress').length, 7);
   const examBlocks = filterBlocks(blocks, 'exams');
-  assert.equal(examBlocks.length, 3); // block-2 (1 exam: 19/12) + block-rest (1 exam: 27/12) + block-4 (2 exams: 29/12 & 31/12)
-  assert.equal(examBlocks[0].days.length, 1);
-  assert.equal(examBlocks[2].days.length, 2);
+  assert.equal(examBlocks.length, 3); // block-2 (2 exams: 19/12 & 29/12) + block-rest (1 exam: 27/12) + block-4 (1 exam: 31/12)
+  assert.equal(examBlocks[0].days.length, 2);
+  assert.equal(examBlocks[2].days.length, 1);
 });
 
 test('nearest upcoming exam and countdown calculations work deterministically', () => {
@@ -242,8 +242,8 @@ test('pre-revision-2 stale dayOffsets reset cleanly without losing progress or c
   assert.equal(mathExamDay?.effectiveDate, '2026-12-27');
   assert.equal(mathExamDay?.shiftedByDays, 0);
   assert.match(mathExamDay?.schoolExam?.title ?? '', /رياضيات/);
-  assert.equal(mathBlock?.dateRangeLabel, '26/12 · 6/1 – 9/1');
-  assert.equal(chemRescue2?.effectiveDate, '2027-01-10');
+  assert.equal(mathBlock?.dateRangeLabel, '26/12 · 8/1 – 11/1');
+  assert.equal(chemRescue2?.effectiveDate, '2026-12-29');
 
   // Verify zero duplicate dates across the entire schedule
   const uniqueDates = new Set(schedule.allDays.map((d) => d.effectiveDate));

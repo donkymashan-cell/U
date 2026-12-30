@@ -25,7 +25,7 @@ export const ORIGINAL_RESERVE_DAYS = 1;
 export const MAX_RESERVE_DAYS = 1;
 export const RESERVE_START_BASE_DATE = '2027-01-27';
 export const STORAGE_KEY = 'study_blocks_tracker_v1';
-export const CURRENT_SCHEDULE_REVISION = 2;
+export const CURRENT_SCHEDULE_REVISION = 3;
 
 export const TIMER_PRESETS: TimerPreset[] = [
   { id: '50-10', label: '50 / 10 (تركيز عميق)', focusMinutes: 50, breakMinutes: 10 },
@@ -98,7 +98,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
     id: 'block-2',
     order: 2,
     title: 'بلوك 2: الكيمياء',
-    subtitle: '7 أيام سابقة + 3 أيام إنقاذ (28/12 و10/1–11/1 متّصلان)',
+    subtitle: '7 أيام سابقة + 3 أيام إنقاذ متّصلة دفعة واحدة (28/12 – 30/12)',
     durationLabel: '10 أيام (3 للإنقاذ)',
     color: 'emerald',
     days: [
@@ -171,24 +171,24 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
         blockId: 'block-2',
         baseDate: '2026-12-28',
         dayNumberInBlock: 8,
-        title: 'يوم إنقاذ 1 كيمياء (تحضير مباشر لامتحان باجر)',
+        title: 'يوم إنقاذ 1 كيمياء (متّصل — تحضير لامتحان الكيمياء)',
         details: 'التركيز على الأساسيات الثابتة وأهم المسائل الوزارية المكررة للفصول الداخلة في امتحان الثلاثاء 29/12 (مأخوذ من الفيزياء).',
       },
       {
         id: 'd-chem-rescue-2',
         blockId: 'block-2',
-        baseDate: '2027-01-10',
+        baseDate: '2026-12-29',
         dayNumberInBlock: 9,
-        title: 'يوم إنقاذ 2 كيمياء (متّصل — استكمال الفصول)',
-        details: 'استكمال مادة الكيمياء مباشرةً بعد الرياضيات وتغطية الفصول والمحاضرات المتبقية بهدوء (مأخوذ من الأحياء).',
+        title: 'يوم إنقاذ 2 كيمياء (متّصل — بعد الامتحان: استكمال الفصول)',
+        details: 'أداء امتحان الكيمياء المدرسي ثم مواصلة إنقاذ الكيمياء دفعة واحدة وتغطية المحاضرات المتبقية (مأخوذ من الأحياء).',
       },
       {
         id: 'd-chem-rescue-3',
         blockId: 'block-2',
-        baseDate: '2027-01-11',
+        baseDate: '2026-12-30',
         dayNumberInBlock: 10,
         title: 'يوم إنقاذ 3 كيمياء (متّصل — ختام الكيمياء)',
-        details: 'ختام الكيمياء وتثبيت القوانين والمسائل الوزارية قبل الانطلاق في الإسلامية والأحياء (مأخوذ من العربي).',
+        details: 'ختام الكيمياء بالكامل وتثبيت القوانين والمسائل الوزارية قبل الانطلاق في الفيزياء (مأخوذ من العربي).',
       },
     ],
   },
@@ -211,7 +211,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-10',
         blockId: 'block-3',
-        baseDate: '2027-01-06',
+        baseDate: '2027-01-08',
         dayNumberInBlock: 2,
         title: 'يوم 2 (فصل ثالث — استكمال بعد الفيزياء)',
         details: 'استئناف الرياضيات بعد إنهاء بلوك الفيزياء بدراسة قواعد ومبرهنات ومسائل الفصل الثالث.',
@@ -219,7 +219,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-11',
         blockId: 'block-3',
-        baseDate: '2027-01-07',
+        baseDate: '2027-01-09',
         dayNumberInBlock: 3,
         title: 'يوم 3 (تكملة فصل ثالث + تمارين شاملة)',
         details: 'إنهاء الفصل الثالث وحل التمارين الشاملة.',
@@ -227,7 +227,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-math-extra-1',
         blockId: 'block-3',
-        baseDate: '2027-01-08',
+        baseDate: '2027-01-10',
         dayNumberInBlock: 4,
         title: 'يوم 4 (يوم إضافي 1 — من الاحتياط)',
         details: 'يوم دراسي إضافي لتعزيز وتثبيت مواضيع الرياضيات.',
@@ -235,7 +235,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-math-extra-2',
         blockId: 'block-3',
-        baseDate: '2027-01-09',
+        baseDate: '2027-01-11',
         dayNumberInBlock: 5,
         title: 'يوم 5 (يوم إضافي 2 — ختام الرياضيات)',
         details: 'يوم دراسي إضافي لختام الرياضيات وحل المسائل والأسئلة الوزارية.',
@@ -271,33 +271,33 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-13',
         blockId: 'block-4',
-        baseDate: '2026-12-29',
+        baseDate: '2026-12-31',
         dayNumberInBlock: 1,
-        title: 'يوم 1 (بعد امتحان الكيمياء: كلاميات ف1 وف2 + مسائل الأول)',
-        details: 'أداء امتحان الكيمياء المدرسي (المؤجل من 22/12) ثم الانطلاق بكلاميات الفصل الأول والثاني مع مسائل الأول.',
+        title: 'يوم 1 (بعد امتحان الفيزياء: كلاميات ف1 وف2 + مسائل الأول)',
+        details: 'أداء امتحان الفيزياء المدرسي ثم الانطلاق بكلاميات الفصل الأول والثاني مع مسائل الأول.',
       },
       {
         id: 'd-14',
         blockId: 'block-4',
-        baseDate: '2026-12-30',
+        baseDate: '2027-01-01',
         dayNumberInBlock: 2,
-        title: 'يوم 2 (مسائل الثاني - 3 محاضرات + تحضير لامتحان الغد)',
-        details: 'التركيز على مسائل الفصل الثاني عبر 3 محاضرات أساسية ومراجعة مركزة استعداداً لامتحان الفيزياء المدرسي غداً.',
+        title: 'يوم 2 (مسائل الثاني - 3 محاضرات)',
+        details: 'التركيز على مسائل الفصل الثاني عبر 3 محاضرات أساسية وحل الأمثلة الوزارية.',
         counterMax: 3,
         counterLabel: 'محاضرة',
       },
       {
         id: 'd-15',
         blockId: 'block-4',
-        baseDate: '2026-12-31',
+        baseDate: '2027-01-02',
         dayNumberInBlock: 3,
-        title: 'يوم 3 (المحاضرات اليومية — بعد امتحان الفيزياء)',
-        details: 'أداء امتحان الفيزياء المدرسي ثم مواصلة حصة المحاضرات اليومية.',
+        title: 'يوم 3 (المحاضرات اليومية)',
+        details: 'مواصلة حصة المحاضرات اليومية وحل المسائل الوزارية.',
       },
       {
         id: 'd-16',
         blockId: 'block-4',
-        baseDate: '2027-01-01',
+        baseDate: '2027-01-03',
         dayNumberInBlock: 4,
         title: 'يوم 4 (المحاضرات اليومية)',
         details: 'مواصلة جدول المحاضرات اليومية وحل الأسئلة الوزارية.',
@@ -305,7 +305,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-17',
         blockId: 'block-4',
-        baseDate: '2027-01-02',
+        baseDate: '2027-01-04',
         dayNumberInBlock: 5,
         title: 'يوم 5 (المحاضرات اليومية)',
         details: 'إتمام حصة المحاضرات اليومية والمراجعة المرحلية.',
@@ -313,7 +313,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-18',
         blockId: 'block-4',
-        baseDate: '2027-01-03',
+        baseDate: '2027-01-05',
         dayNumberInBlock: 6,
         title: 'يوم 6 (المحاضرات اليومية)',
         details: 'مواصلة المحاضرات اليومية وحل المسائل الوزارية.',
@@ -321,7 +321,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-19',
         blockId: 'block-4',
-        baseDate: '2027-01-04',
+        baseDate: '2027-01-06',
         dayNumberInBlock: 7,
         title: 'يوم 7 (المحاضرات اليومية والمراجعة)',
         details: 'إتمام المحاضرات اليومية وتثبيت القوانين والمسائل الأساسية.',
@@ -329,7 +329,7 @@ export const STUDY_BLOCKS: StudyBlockTemplate[] = [
       {
         id: 'd-phys-extra-1',
         blockId: 'block-4',
-        baseDate: '2027-01-05',
+        baseDate: '2027-01-07',
         dayNumberInBlock: 8,
         title: 'يوم 8 (يوم إضافي — ختام الفيزياء)',
         details: 'ختام مادة الفيزياء ومراجعة القوانين والمسائل الشاملة قبل استكمال الرياضيات.',
